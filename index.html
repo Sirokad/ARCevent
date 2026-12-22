@@ -1,1 +1,65 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARC Voice | Employee survey</title><link rel="stylesheet" href="style.css"><script defer src="config.js"></script><script defer src="questions.js"></script><script defer src="common.js"></script><script defer src="survey.js"></script></head><body><main class="mobile"><header class="header"><div class="brand"><span class="mark">ARC</span><div>ARC Voice<small>Employee event 2026</small></div></div><span class="pill">No names requested</span></header><section id="intro" class="hero"><div class="eyebrow">Reflect · Connect · Grow</div><h1>Your voice.<br><span class="accent">Our future.</span></h1><p>Help shape ARC in 2027. Nine questions, about three minutes. Your honest feedback matters.</p><div class="question"><h2>Let's grow together.</h2><p class="muted">Choose a rating for each statement, answer one Yes / No question, and share your ideas in your own words. Written answers are optional and reviewed before appearing on the event screen.</p><p class="fine">No name, email or employee ID is requested. Please avoid including names or identifying details in written answers.</p><button id="start" class="primary" disabled>Loading survey…</button><p class="error" id="introError" role="alert"></p></div></section><section id="form" hidden><div class="header"><div class="eyebrow" id="part"></div><div class="muted" id="step"></div></div><div class="progress"><div id="progress"></div></div><div class="question"><h2 id="qtext"></h2><div id="answer"></div><p class="error" id="error" role="alert"></p></div><div class="buttons"><button id="back">Back</button><button id="next" class="primary">Next</button></div><p class="fine" style="margin-top:18px">Your answers are submitted together at the end.</p></section><section id="done" class="hero" hidden><div class="eyebrow">Response received</div><h1>Thank you<span class="accent">.</span></h1><p>Your voice is part of ARC's future. Look at the event screen to see the collective results.</p></section></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ARC Voice | Employee survey</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="questions.js"></script>
+  <script defer src="common.js"></script>
+  <script defer src="survey.js"></script>
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <main class="mobile">
+    <header class="header surveyheader fade-up">
+      <div class="brand brand--wide">
+        <img class="brandlogo" src="logo.png" alt="ARC logo">
+        <div>ARC Voice<small>Employee event 2026</small></div>
+      </div>
+      <span class="pill">No names requested</span>
+    </header>
+
+    <section id="intro" class="hero fade-up">
+      <div class="eyebrow">Reflect · Connect · Grow</div>
+      <h1>Your voice.<br><span class="accent">Our future.</span></h1>
+      <p>Help shape ARC in 2027. Nine questions, about three minutes. Your honest feedback matters.</p>
+      <div class="question card-glow introcard float-in" id="introCard">
+        <h2>Let’s grow together.</h2>
+        <p class="muted">Choose a rating for each statement, answer one Yes / No question, and share your ideas in your own words.</p>
+        <p class="fine">Open answers may appear live on the event screen. Please avoid including names or identifying details in written answers.</p>
+        <button id="start" class="primary pulse-btn" disabled>Loading survey…</button>
+        <p class="error" id="introError" role="alert"></p>
+      </div>
+    </section>
+
+    <section id="form" hidden>
+      <div class="header fade-up">
+        <div>
+          <div class="eyebrow" id="part"></div>
+          <div class="muted" id="step"></div>
+        </div>
+      </div>
+      <div class="progress"><div id="progress"></div></div>
+      <div class="question card-glow slide-panel" id="formCard">
+        <h2 id="qtext"></h2>
+        <div id="answer"></div>
+        <p class="error" id="error" role="alert"></p>
+      </div>
+      <div class="buttons fade-up">
+        <button id="back">Back</button>
+        <button id="next" class="primary">Next</button>
+      </div>
+      <p class="fine" style="margin-top:18px">Your answers are submitted together at the end.</p>
+    </section>
+
+    <section id="done" class="hero fade-up" hidden>
+      <div class="eyebrow">Response received</div>
+      <h1>Thank you<span class="accent">.</span></h1>
+      <p>Your voice is part of ARC's future. Look at the event screen to see the collective results.</p>
+    </section>
+  </main>
+</body>
+</html>

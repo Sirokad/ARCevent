@@ -1,1 +1,60 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARC Voice | Private moderator console</title><link rel="stylesheet" href="style.css"><script defer src="config.js"></script><script defer src="questions.js"></script><script defer src="common.js"></script><script defer src="manage.js"></script></head><body><main class="manage"><header class="header"><div class="brand"><span class="mark">ARC</span><div>ARC Voice<small>Private moderator console</small></div></div><a href="present.html" target="_blank" rel="noopener">Open presentation ↗</a><button class="adminonly" id="logout">Sign out</button></header><h1>Manage responses</h1><p class="muted">Keep this page off the projector. Only approved written answers appear on the live presentation.</p><section class="panel"><div class="header"><div><div class="eyebrow">Survey status</div><h2 id="status">Loading…</h2><p class="fine" id="stats"></p></div><div class="controls"><button id="toggle">Open / close</button><a href="#" id="export">Export CSV (all rounds)</a><button class="danger" id="reset">Start new round</button></div></div><p class="fine" style="margin-top:12px">New rounds start at zero but retain previous responses in the CSV export. Use a test round before the event.</p><p id="error" class="error" role="alert"></p></section><section class="panel"><div class="header"><h2>Written feedback</h2><div class="controls"><select id="filter" aria-label="Filter comments"><option value="pending">Pending</option><option value="approved">Approved</option><option value="hidden">Hidden</option><option value="all">All</option></select></div></div><p class="fine" id="pending"></p><div id="comments"></div></section></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ARC Voice | Organizer console</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="questions.js"></script>
+  <script defer src="common.js"></script>
+  <script defer src="manage.js"></script>
+</head>
+<body>
+  <main class="manage">
+    <header class="header fade-up">
+      <div class="brand brand--wide">
+        <img class="brandlogo" src="logo.png" alt="ARC logo">
+        <div>ARC Voice<small>Organizer console</small></div>
+      </div>
+      <div class="controls">
+        <a href="present.html" target="_blank" rel="noopener">Open presentation ↗</a>
+        <button class="adminonly" id="logout">Sign out</button>
+      </div>
+    </header>
+
+    <h1 class="fade-up">Manage responses</h1>
+    <p class="muted fade-up">All open answers appear automatically in the presentation. Use this page to monitor responses, open or close the survey, start a new round and export CSV.</p>
+
+    <section class="panel fade-up">
+      <div class="header">
+        <div>
+          <div class="eyebrow">Survey status</div>
+          <h2 id="status">Loading…</h2>
+          <p class="fine" id="stats"></p>
+        </div>
+        <div class="controls">
+          <button id="toggle">Open / close</button>
+          <a href="#" id="export">Export CSV (all rounds)</a>
+          <button class="danger" id="reset">Start new round</button>
+        </div>
+      </div>
+      <p class="fine" style="margin-top:12px">New rounds start at zero but retain previous responses in the CSV export. Use a test round before the event.</p>
+      <p id="error" class="error" role="alert"></p>
+    </section>
+
+    <section class="panel fade-up">
+      <div class="header">
+        <h2>Written feedback</h2>
+        <div class="controls">
+          <select id="filterq" aria-label="Filter by question">
+            <option value="all">All text questions</option>
+          </select>
+        </div>
+      </div>
+      <p class="fine" id="pending"></p>
+      <div id="comments"></div>
+    </section>
+  </main>
+</body>
+</html>

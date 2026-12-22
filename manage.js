@@ -1,7 +1,33 @@
-let data=null,questions=[],last='';const labels={pending:'Pending',approved:'Approved',hidden:'Hidden'};
-function render(){if(!data)return;$('#status').textContent=data.open?'Open for submissions':'Closed';$('#toggle').textContent=data.open?'Close survey':'Open survey';$('#stats').textContent=`Round ${data.round} · ${data.total} completed surveys`;const comments=data.comments;$('#pending').textContent=`${comments.filter(c=>c.status==='pending').length} awaiting review · ${comments.filter(c=>c.status==='approved').length} approved · ${comments.filter(c=>c.status==='hidden').length} hidden`;const filter=$('#filter').value;const sig=JSON.stringify([comments,filter]);if(last===sig)return;last=sig;const list=$('#comments');list.replaceChildren();const shown=comments.filter(c=>filter==='all'||c.status===filter);if(!shown.length){list.append(el('p','muted','No comments in this view.'));return}shown.forEach(c=>{const box=el('article','comment');box.append(el('div','eyebrow',`${questions.find(q=>q.id===c.q)?.text||c.q} · ${labels[c.status]}`),el('p','',c.text));const actions=el('div','controls');for(const [status,label] of [['approved','Approve for screen'],['hidden','Hide'],['pending','Return to pending']]){if(status===c.status)continue;const b=el('button',status==='approved'?'primary':'',label);b.onclick=async()=>{b.disabled=true;try{await api('/api/moderate',{id:c.id,q:c.q,status});await refresh()}catch(e){$('#error').textContent=e.message;b.disabled=false}};actions.append(b)}box.append(actions);list.append(box)})}
-async function refresh(){try{data=await api('/api/manage');render();$('#error').textContent=''}catch(e){$('#error').textContent=e.message}}
-$('#filter').onchange=render;$('#toggle').onclick=async()=>{if(!data)return;try{await api('/api/control',{action:data.open?'close':'open'});await refresh()}catch(e){$('#error').textContent=e.message}};$('#reset').onclick=async()=>{if(!confirm('Start a new survey round? The presentation count will reset to zero. Previous answers remain in the export.'))return;try{await api('/api/control',{action:'newround'});await refresh()}catch(e){$('#error').textContent=e.message}};
-(async()=>{try{questions=(await api('/api/questions')).questions;await refresh();setInterval(refresh,4000)}catch(e){$('#error').textContent=e.message}})();
-
+let data=null,questions=[],last='';
+function render(){
+  if(!data) return;
+  $('#status').textContent=data.open?'Open for submissions':'Closed';
+  $('#toggle').textContent=data.open?'Close survey':'Open survey';
+  $('#stats').textContent=`Round ${data.round} · ${data.total} completed surveys`;
+  const comments=data.comments;
+  const textQuestions=questions.filter(q=>q.type==='text');
+  const filter=$('#filterq').value;
+  $('#pending').textContent=`${comments.length} written answers received`;
+  const sig=JSON.stringify([comments,filter]); if(last===sig) return; last=sig;
+  const list=$('#comments'); list.replaceChildren();
+  const shown=comments.filter(c=>filter==='all'||c.q===filter);
+  if(!shown.length){list.append(el('p','muted','No comments in this view.'));return}
+  shown.forEach(c=>{
+    const box=el('article','comment');
+    box.append(el('div','eyebrow',`${textQuestions.find(q=>q.id===c.q)?.text||c.q}`),el('p','',c.text));
+    list.append(box);
+  });
+}
+async function refresh(){try{data=await api('/api/manage'); render(); $('#error').textContent=''}catch(e){$('#error').textContent=e.message}}
+$('#toggle').onclick=async()=>{if(!data)return;try{await api('/api/control',{action:data.open?'close':'open'});await refresh()}catch(e){$('#error').textContent=e.message}};
+$('#reset').onclick=async()=>{if(!confirm('Start a new survey round? The presentation count will reset to zero. Previous answers remain in the export.'))return;try{await api('/api/control',{action:'newround'});await refresh()}catch(e){$('#error').textContent=e.message}};
 $('#export').onclick=async e=>{e.preventDefault();try{await exportCSV()}catch(e){$('#error').textContent=e.message}};
+$('#filterq').onchange=render;
+(async()=>{
+  try{
+    questions=(await api('/api/questions')).questions;
+    const sel=$('#filterq');
+    questions.filter(q=>q.type==='text').forEach(q=>{const o=el('option','',q.text);o.value=q.id;sel.append(o)});
+    await refresh(); setInterval(refresh,4000);
+  }catch(e){$('#error').textContent=e.message}
+})();
