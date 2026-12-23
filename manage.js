@@ -1,9 +1,12 @@
+$('#manageTitle').textContent=`Presentation ${PRESENTATION} · Organizer`;
+$('#presentLink').href=sessionLink('present.html');
+for(const a of document.querySelectorAll('.session-switch'))if(a.href.endsWith('session='+PRESENTATION))a.classList.add('current-session');
 let data=null,questions=[],last='';
 function render(){
   if(!data) return;
   $('#status').textContent=data.open?'Open for submissions':'Closed';
   $('#toggle').textContent=data.open?'Close survey':'Open survey';
-  $('#stats').textContent=`Round ${data.round} · ${data.total} completed surveys`;
+  $('#stats').textContent=`Presentation ${PRESENTATION} · Round ${data.round} · ${data.total} completed surveys`;
   const comments=data.comments;
   const textQuestions=questions.filter(q=>q.type==='text');
   const filter=$('#filterq').value;
@@ -20,7 +23,7 @@ function render(){
 }
 async function refresh(){try{data=await api('/api/manage'); render(); $('#error').textContent=''}catch(e){$('#error').textContent=e.message}}
 $('#toggle').onclick=async()=>{if(!data)return;try{await api('/api/control',{action:data.open?'close':'open'});await refresh()}catch(e){$('#error').textContent=e.message}};
-$('#reset').onclick=async()=>{if(!confirm('Start a new survey round? The presentation count will reset to zero. Previous answers remain in the export.'))return;try{await api('/api/control',{action:'newround'});await refresh()}catch(e){$('#error').textContent=e.message}};
+$('#reset').onclick=async()=>{if(!confirm('Start a new round for this presentation only? The presentation count will reset to zero. Previous answers remain in the export.'))return;try{await api('/api/control',{action:'newround'});await refresh()}catch(e){$('#error').textContent=e.message}};
 $('#export').onclick=async e=>{e.preventDefault();try{await exportCSV()}catch(e){$('#error').textContent=e.message}};
 $('#filterq').onchange=render;
 (async()=>{

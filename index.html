@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ARC Voice | Employee survey</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
   <script defer src="config.js"></script>
   <script defer src="questions.js"></script>
-  <script defer src="common.js"></script>
-  <script defer src="survey.js"></script>
+  <script defer src="common.js?v=3"></script>
+  <script defer src="survey.js?v=3"></script>
 </head>
 <body>
   <div class="bg-orb orb-1"></div>
@@ -17,7 +17,7 @@
     <header class="header surveyheader fade-up">
       <div class="brand brand--wide">
         <img class="brandlogo" src="logo.png" alt="ARC logo">
-        <div>ARC Voice<small>Employee event 2026</small></div>
+        <div>ARC Voice<small><span id="surveySession">Employee event 2026</span></small></div>
       </div>
       <span class="pill">No names requested</span>
     </header>
@@ -25,10 +25,10 @@
     <section id="intro" class="hero fade-up">
       <div class="eyebrow">Reflect · Connect · Grow</div>
       <h1>Your voice.<br><span class="accent">Our future.</span></h1>
-      <p>Help shape ARC in 2027. Nine questions, about three minutes. Your honest feedback matters.</p>
+      <p>Help shape ARC in 2027. <span id="surveyLength">A short survey.</span> Your honest feedback matters.</p>
       <div class="question card-glow introcard float-in" id="introCard">
         <h2>Let’s grow together.</h2>
-        <p class="muted">Choose a rating for each statement, answer one Yes / No question, and share your ideas in your own words.</p>
+        <p class="muted"><span id="surveyInstructions">Share your feedback in this short survey.</span></p>
         <p class="fine">Open answers may appear live on the event screen. Please avoid including names or identifying details in written answers.</p>
         <button id="start" class="primary pulse-btn" disabled>Loading survey…</button>
         <p class="error" id="introError" role="alert"></p>
@@ -58,7 +58,7 @@
     <section id="done" class="hero fade-up" hidden>
       <div class="eyebrow">Response received</div>
       <h1>Thank you<span class="accent">.</span></h1>
-      <p>Your voice is part of ARC's future. Look at the event screen to see the collective results.</p>
+      <p>Your answers for this presentation have been received. Please scan the other QR code when the presenter invites you.</p>
     </section>
   </main>
 </body>

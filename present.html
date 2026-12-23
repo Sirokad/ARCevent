@@ -4,26 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ARC Voice | Live presentation</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
   <script defer src="config.js"></script>
   <script defer src="questions.js"></script>
-  <script defer src="common.js"></script>
+  <script defer src="common.js?v=3"></script>
   <script defer src="qr.js"></script>
-  <script defer src="present.js"></script>
+  <script defer src="present.js?v=3"></script>
 </head>
 <body>
   <main class="shell">
     <header class="header presenterbar fade-up">
       <div class="brand brand--wide">
         <img class="brandlogo" src="logo.png" alt="ARC logo">
-        <div>ARC Voice<small>Live presentation</small></div>
+        <div>ARC Voice<small><span id="presentationTitle">Live presentation</span></small></div>
       </div>
       <div class="controls">
-        <span class="pill" id="live"><span class="dot"></span> Connecting</span>
+        <a class="adminonly session-switch" href="present.html?session=1">Presentation 1</a><a class="adminonly session-switch" href="present.html?session=2">Presentation 2</a><span class="pill" id="live"><span class="dot"></span> Connecting</span>
         <button class="adminonly" id="demo">Demo preview</button>
         <button class="adminonly" id="reveal">Hide results</button>
-        <a class="adminonly" href="manage.html" target="_blank" rel="noopener">Organizer console ↗</a>
-        <button id="full">Full screen</button>
+        <a class="adminonly" id="manageLink" href="manage.html" target="_blank" rel="noopener">Organizer console ↗</a>
+        <button class="adminonly" id="collection">Open / close survey</button><button id="full">Full screen</button>
       </div>
       <button class="adminonly" id="logout">Sign out</button>
     </header>
@@ -48,7 +48,7 @@
           <p class="fine" id="countinfo">Updates automatically</p>
         </div>
         <div class="sidebox adminonly">
-          <p class="fine">Use ← → or Space to navigate. H hides or reveals results. F toggles full screen. Q returns to the join screen.</p>
+          <p class="fine">Use ← → or Space to navigate. Show results at the end of the talk. H hides or reveals results. F toggles full screen. Q returns to the join screen.</p>
         </div>
       </aside>
     </section>
@@ -57,7 +57,7 @@
       <button id="prev">← Previous</button>
       <div class="dots" id="dots"></div>
       <span class="fine" id="position"></span>
-      <button class="primary" id="next">Next →</button>
+      <button class="primary" id="next">Show results →</button>
     </footer>
   </main>
 </body>

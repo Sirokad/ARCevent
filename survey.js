@@ -1,9 +1,12 @@
+$('#surveySession').textContent=`Presentation ${PRESENTATION} · ARC 2026`;
+$('#surveyLength').textContent=`${ACTIVE_QUESTIONS.length} questions, about two minutes.`;
+$('#surveyInstructions').textContent=PRESENTATION===1?'Rate the three statements and share your ideas for ARC.':'Rate the two statements, answer Yes or No and share your ideas.';
 let questions=[],round=0,index=0,answers={},device,storage=true;
 try{
-  device=localStorage.getItem('arc_device_'+location.pathname);
+  device=localStorage.getItem('arc_device_'+location.pathname.replace(/[^/]*$/,''));
   if(!device){
     device=crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(20)),n=>n.toString(16).padStart(2,'0')).join('');
-    localStorage.setItem('arc_device_'+location.pathname,device);
+    localStorage.setItem('arc_device_'+location.pathname.replace(/[^/]*$/,''),device);
   }
 }catch{
   storage=false;
@@ -21,7 +24,7 @@ function showDone(){$('#intro').hidden=true;$('#form').hidden=true;$('#done').hi
 
 function render(){
   const q=questions[index];
-  $('#part').textContent=`Part ${q.part} · ${PARTS[q.part]}`;
+  $('#part').textContent=`Presentation ${PRESENTATION} · ${PARTS[q.part]}`;
   $('#step').textContent=`${index+1} / ${questions.length}`;
   $('#progress').style.width=`${(index+1)/questions.length*100}%`;
   $('#qtext').textContent=q.text;
@@ -72,7 +75,7 @@ $('#next').onclick=async()=>{
   $('#next').disabled=true; $('#next').textContent='Submitting…';
   try{
     await api('/api/submit',{device,round,answers});
-    try{localStorage.setItem('arc_submitted_'+location.pathname+'_'+round,'1')}catch{}
+    try{localStorage.setItem('arc_submitted_'+location.pathname.replace(/[^/]*$/,'')+'_presentation_'+PRESENTATION+'_'+round,'1')}catch{}
     showDone();
   }catch(e){
     $('#error').textContent=e.message; $('#next').disabled=false; $('#next').textContent='Submit my answers';
@@ -83,12 +86,12 @@ $('#next').onclick=async()=>{
   try{
     const data=await api('/api/questions');
     questions=data.questions; round=data.round;
-    if(storage&&localStorage.getItem('arc_submitted_'+location.pathname+'_'+round,'1')){showDone();return}
+    if(storage&&localStorage.getItem('arc_submitted_'+location.pathname.replace(/[^/]*$/,'')+'_presentation_'+PRESENTATION+'_'+round)){showDone();return}
     $('#start').textContent=data.open?'Start survey':'Survey is closed';
     $('#start').disabled=!data.open;
-    if(!data.open) $('#introError').textContent='The event host has closed responses.';
+    if(!data.open) {$('#introError').textContent='This presentation is not accepting answers yet. Refresh this page when the presenter opens the survey.';$('#start').disabled=false;$('#start').textContent='Refresh survey';$('#start').onclick=()=>location.reload();}
   }catch(e){
     $('#introError').textContent=e.message;
-    $('#start').textContent='Reload to retry';
+    $('#start').textContent='Reload to retry';$('#start').disabled=false;$('#start').onclick=()=>location.reload();
   }
 })();
