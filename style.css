@@ -99,3 +99,22 @@ body.showmode .header .adminonly,body.showmode .nav,body.showmode .side .adminon
 .login{max-width:460px;margin:8vh auto;padding:24px;background:white;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}.login h1{margin:22px 0 12px}.login form{display:grid;gap:12px;margin:24px 0}
 @media(max-width:640px){.login{margin:20px}.sticky-scroll .sticky{width:180px}.surveyheader .brandlogo{max-width:120px;height:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Enlarged QR overlay: shared by both presentation sessions. */
+.qr-open{display:block;width:100%;padding:0 0 8px;border:0;background:transparent;box-shadow:none;cursor:zoom-in;color:var(--accent)}
+.qr-open:hover{transform:none;box-shadow:none;background:#f4f5ff}
+.qr-open .qr{animation:none;margin:10px auto 4px}
+.qr-enlarge-label{display:block;font-size:12px;font-weight:750;color:#00008c}
+.qr-dialog{position:fixed;inset:0;margin:auto;width:min(95vw,940px);max-width:95vw;max-height:96vh;max-height:96dvh;padding:clamp(12px,2vh,24px) 20px;border:2px solid #00008c;border-radius:24px;background:#fff;color:#00008c;text-align:center;overflow:auto;box-shadow:0 24px 100px #0005}
+.qr-dialog[open]{display:flex;flex-direction:column;align-items:center;gap:5px;animation:qrModalIn .22s ease-out both}
+.qr-dialog::backdrop{background:rgba(0,0,40,.82)}
+.qr-close{position:absolute;top:12px;right:12px;padding:8px 13px;font-size:20px;line-height:1;background:white;color:#00008c;z-index:1}
+.qr-modal-logo{width:auto;height:clamp(24px,4.8vh,46px);max-width:50%;object-fit:contain}
+.qr-dialog h2{font-size:clamp(22px,3.5vw,40px);line-height:1.1;margin:2px 0}
+.qr-modal-session{font-weight:750;font-size:clamp(14px,2vw,22px)}
+.qr-large{display:block;width:min(76vw,65vh,740px);width:min(76vw,65dvh,740px);height:auto;aspect-ratio:1;object-fit:contain;background:#fff;flex:none;image-rendering:pixelated}
+.qr-modal-url{font-size:clamp(11px,1.6vw,16px);overflow-wrap:anywhere;max-width:100%;line-height:1.2}
+.qr-modal-hint{font-size:11px;color:#5f6580}
+@keyframes qrModalIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+@media(max-height:520px){.qr-dialog[open]{gap:2px;padding:8px 14px}.qr-modal-logo,.qr-modal-hint{display:none}.qr-large{width:min(62vw,60vh)}}
+@media(prefers-reduced-motion:reduce){.qr-dialog[open]{animation:none}}

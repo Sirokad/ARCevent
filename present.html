@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ARC Voice | Live presentation</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script defer src="config.js"></script>
   <script defer src="questions.js"></script>
   <script defer src="common.js?v=3"></script>
   <script defer src="qr.js"></script>
-  <script defer src="present.js?v=3"></script>
+  <script defer src="present.js?v=4"></script>
 </head>
 <body>
   <main class="shell">
@@ -33,7 +33,10 @@
       <aside class="side fade-up">
         <div class="sidebox qrpane">
           <div class="eyebrow">Join the conversation</div>
-          <img class="qr" id="qr" alt="QR code to join the employee survey">
+          <button id="qrOpen" class="qr-open" type="button" aria-label="Enlarge survey QR code" aria-haspopup="dialog" disabled>
+            <img class="qr" id="qr" alt="QR code to join the employee survey">
+            <span class="qr-enlarge-label">Click to enlarge ⤢</span>
+          </button>
           <strong>Scan with your phone</strong>
           <p class="url" id="joinurl"></p>
           <div class="adminonly">
@@ -60,5 +63,14 @@
       <button class="primary" id="next">Show results →</button>
     </footer>
   </main>
+  <dialog id="qrDialog" class="qr-dialog" aria-labelledby="qrHeading" aria-describedby="qrDialogUrl">
+    <button id="qrClose" class="qr-close" type="button" aria-label="Close enlarged QR code">✕</button>
+    <img class="qr-modal-logo" src="logo.png" alt="ARC">
+    <h2 id="qrHeading">Scan to participate</h2>
+    <p id="qrSession" class="qr-modal-session"></p>
+    <img id="qrLarge" class="qr-large" alt="Enlarged survey QR code">
+    <p id="qrDialogUrl" class="qr-modal-url"></p>
+    <p class="qr-modal-hint">Press Esc or click outside to close</p>
+  </dialog>
 </body>
 </html>

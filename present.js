@@ -16,11 +16,21 @@ function setQR(url){
     u.searchParams.set('session',String(PRESENTATION)); joinURL=u.href;
     $('#urlinput').value=joinURL;
     $('#joinurl').textContent=joinURL;
-    $('#qr').src=arcQR(joinURL);
+    const qrImage=arcQR(joinURL);
+    $('#qr').src=qrImage;
+    $('#qrLarge').src=qrImage;
+    $('#qrDialogUrl').textContent=joinURL;
+    $('#qrSession').textContent=`Presentation ${PRESENTATION}`;
+    $('#qrOpen').disabled=false;
     try{localStorage.setItem('arc_join_url',joinURL)}catch{}
   }catch{alert('Enter a valid HTTP or HTTPS participant URL.')}
 }
 $('#applyurl').onclick=()=>setQR($('#urlinput').value);
+const qrDialog=$('#qrDialog');
+$('#qrOpen').onclick=()=>{if(joinURL&&!qrDialog.open)qrDialog.showModal()};
+$('#qrClose').onclick=()=>qrDialog.close();
+qrDialog.addEventListener('click',e=>{if(e.target===qrDialog){const r=qrDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)qrDialog.close()}});
+qrDialog.addEventListener('close',()=>$('#qrOpen').focus({preventScroll:true}));
 
 function sample(){
   const out={};
@@ -234,6 +244,7 @@ async function fullscreen(){
 $('#full').onclick=fullscreen;
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){document.body.classList.remove('showmode'); $('#full').textContent='Full screen'}});
 document.addEventListener('keydown',e=>{
+  if(qrDialog.open)return;
   if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
   const k=e.key.toLowerCase();
   if(k===' '&&['BUTTON','A'].includes(e.target.tagName)) return;
